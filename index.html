@@ -1,72 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>promptrecipe</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="hero">
-    <nav>
-      <span class="brand">promptrecipe</span>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuri</title>
+    <link rel="stylesheet" type="text/css" href="index.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-box">
+        <div class="login-logo-box">
+          <div class="logo-img">
+            <img src="./Subject.png" />
+          </div>
+        </div>
+        <p class="title">Sign please</p>
+        <p class="desc">Welcome</p>
+        <div class="login-form-box">
+          <form action="#" id="login-form">
+            <input type="email" name="email" id="email" placeholder="Email" />
+            <input
+              type="password"
+              name="password"
+              id="password"
+              placeholder="Password"
+            />
+          </form>
+        </div>
+        <div class="login-fuction-box">
+          <a
+            href="#"
+            data-name="forgot-password"
+            onclick="return clicker(this);"
+            >Forgot password?</a
+          >
+        </div>
+        <div class="login-button">
+          <input
+            type="submit"
+            value="Get started"
+            onclick="return clickSubmit();"
+          />
+        </div>
+        <p class="sign-other-p">or Sign in with</p>
+        <div class="sign-other-box">
+          <input
+            type="button"
+            class="btn-google"
+            data-name="google"
+            onclick="return clicker(this);"
+          />
+          <input
+            type="button"
+            class="btn-facebook"
+            data-name="facebook"
+            onclick="return clicker(this);"
+          />
+        </div>
       </div>
-    </nav>
-    <div class="hero-content">
-      <h1>promptrecipe</h1>
-      <p class="tagline">Welcome to my corner of the web.</p>
     </div>
-  </header>
-
-  <main>
-    <section id="about">
-      <h2>About</h2>
-      <p>
-        Hi, I'm promptrecipe. This is my personal site, built and hosted with GitHub Pages.
-        Replace this paragraph with a short bio — what you do, what you're interested in,
-        or what you're currently working on.
-      </p>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Project One</h3>
-          <p>A short description of this project goes here.</p>
-          <a href="#" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </article>
-        <article class="project-card">
-          <h3>Project Two</h3>
-          <p>A short description of this project goes here.</p>
-          <a href="#" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </article>
-        <article class="project-card">
-          <h3>Project Three</h3>
-          <p>A short description of this project goes here.</p>
-          <a href="#" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Reach out or find me elsewhere:</p>
-      <ul class="contact-links">
-        <li><a href="mailto:promptrecipe@gmail.com">Email</a></li>
-        <li><a href="https://github.com/promptrecipe" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; <span id="year"></span> promptrecipe. Built with GitHub Pages.</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    <script src="./index.js"></script>
+  </body>
 </html>
