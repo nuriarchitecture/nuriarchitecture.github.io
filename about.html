@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who am I — Nuriaki</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f7f7;
+  --bg2:      #ffffff;
+  --red:      #cc1f1f;
+  --text:     #111111;
+  --muted:    #999;
+  --border:   #e5e5e5;
+  --header-h: 62px;
+  --foot-h:   48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
+
+.shell { display: flex; flex-direction: column; height: 100vh; }
+
+/* ══ HEADER ══ */
+.header {
+  height: var(--header-h); min-height: var(--header-h);
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 40px; gap: 32px;
+  flex-shrink: 0;
+}
+.nav-brand  { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-size: 17px; font-weight: 900; letter-spacing: 6px; color: var(--text); font-family: 'Arial Black', 'Impact', sans-serif; text-transform: uppercase; }
+.nav-divider{ width: 1px; height: 18px; background: var(--border); }
+.nav-link   { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+.nav-link:hover  { color: #333; }
+.nav-link.active { color: var(--text); border-bottom-color: var(--red); }
+
+/* ══ MAIN STAGE ══ */
+.stage {
+  flex: 1; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* character */
+.character {
+  position: relative; z-index: 2;
+  width: 320px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.12));
+  animation: floatChar 4s ease-in-out infinite;
+}
+@keyframes floatChar {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* SVG arrows layer */
+.arrows-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+}
+
+/* post-it notes */
+.note {
+  position: absolute; z-index: 3;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+  box-shadow: 2px 4px 12px rgba(0,0,0,.12), inset 0 -3px 0 rgba(0,0,0,.08);
+  transform: rotate(var(--rot, -2deg));
+  transition: transform .2s, box-shadow .2s;
+  cursor: default;
+  max-width: 160px;
+  text-align: center;
+}
+.note:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 4px 8px 24px rgba(0,0,0,.18);
+  z-index: 10;
+}
+/* tape strip at top */
+.note::before {
+  content: '';
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  width: 36px; height: 14px;
+  background: rgba(255,255,255,.55);
+  border-radius: 2px;
+}
+
+/* colour variants */
+.note-yellow { background: #fff176; color: #333; --rot: -3deg; }
+.note-pink   { background: #f8bbd0; color: #333; --rot:  2deg; }
+.note-blue   { background: #bbdefb; color: #333; --rot: -1.5deg; }
+.note-green  { background: #c8e6c9; color: #333; --rot:  3deg; }
+.note-orange { background: #ffe0b2; color: #333; --rot: -2.5deg; }
+
+/* positions (desktop centred layout) */
+.note-1 { top: 12%;  left: 7%;  }
+.note-2 { top: 8%;   right: 8%; }
+.note-3 { top: 48%;  left: 4%;  }
+.note-4 { top: 52%;  right: 6%; }
+.note-5 { bottom: 12%; left: 12%; }
+.note-6 { bottom: 10%; right: 10%; }
+
+/* ══ FOOTER ══ */
+.footer {
+  height: var(--foot-h); min-height: var(--foot-h);
+  background: var(--bg2); border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 40px;
+  flex-shrink: 0;
+}
+.foot-txt { font-size: 13px; color: #bbb; letter-spacing: 1.5px; margin: 0 auto; }
+.foot-txt span { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="header">
+    <div class="nav-brand">
+      <span class="brand-name">NURIAKI</span>
+    </div>
+    <div class="nav-divider"></div>
+    <a href="index.html" class="nav-link">Projects</a>
+    <a href="about.html" class="nav-link active">Who am I</a>
+  </header>
+
+  <section class="stage" id="stage">
+
+    <!-- post-it notes -->
+    <div class="note note-yellow note-1">☕ 커피 없이는<br>코딩 불가</div>
+    <div class="note note-pink   note-2">AI 자동화에<br>진심 🤖</div>
+    <div class="note note-blue   note-3">디테일에<br>집착함 🔍</div>
+    <div class="note note-green  note-4">항상 뭔가<br>만드는 중 🛠</div>
+    <div class="note note-orange note-5">새벽 감성<br>개발자 🌙</div>
+    <div class="note note-yellow note-6">완성보다<br>개선이 먼저 ✨</div>
+
+    <!-- character -->
+    <img class="character" src="character.png" alt="Nuriaki">
+
+    <!-- dashed arrows via SVG -->
+    <svg class="arrows-svg" id="arrows-svg"></svg>
+
+  </section>
+
+  <footer class="footer">
+    <span class="foot-txt">© 2026 <span>Nuriaki</span>. All rights reserved.</span>
+  </footer>
+
+</div>
+
+<script>
+/* draw dashed curved arrows from each note to the character centre */
+function drawArrows() {
+  const svg  = document.getElementById('arrows-svg');
+  const char = document.querySelector('.character');
+  const notes = document.querySelectorAll('.note');
+  const stageRect = document.getElementById('stage').getBoundingClientRect();
+  const charRect  = char.getBoundingClientRect();
+
+  const tx = charRect.left + charRect.width  / 2 - stageRect.left;
+  const ty = charRect.top  + charRect.height / 2 - stageRect.top;
+
+  svg.innerHTML = '';
+
+  notes.forEach(note => {
+    const r = note.getBoundingClientRect();
+    const nx = r.left + r.width  / 2 - stageRect.left;
+    const ny = r.top  + r.height / 2 - stageRect.top;
+
+    /* control point: midway, offset toward centre */
+    const mx = (nx + tx) / 2 + (ty - ny) * 0.25;
+    const my = (ny + ty) / 2 + (nx - tx) * 0.25;
+
+    /* arrow tip slightly back from character edge */
+    const angle = Math.atan2(ty - ny, tx - nx);
+    const ex = tx - Math.cos(angle) * 80;
+    const ey = ty - Math.sin(angle) * 80;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M${nx},${ny} Q${mx},${my} ${ex},${ey}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#bbb');
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('stroke-dasharray', '5,5');
+    path.setAttribute('marker-end', 'url(#arrow)');
+    svg.appendChild(path);
+  });
+
+  /* arrowhead marker */
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  defs.innerHTML = `
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#bbb"/>
+    </marker>`;
+  svg.prepend(defs);
+}
+
+window.addEventListener('load', drawArrows);
+window.addEventListener('resize', drawArrows);
+</script>
+
+</body>
+</html>
