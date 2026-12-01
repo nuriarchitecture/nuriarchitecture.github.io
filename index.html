@@ -1,53 +1,535 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login-form</title>
-    <link rel="stylesheet" href="./index.css" />
-  </head>
-  <body>
-    <div class="container">
-      <div class="left-box">
-        <div class="left-list">
-          <div class="logo">🏠</div>
-          <h2>Welcome home</h2>
-          <p>Please enter your details.</p>
-        </div>
-        <form class="form-box">
-          <input type="email" name="email" id="email" placeholder="Email" />
-          <input
-            type="password"
-            name="password"
-            id="password"
-            placeholder="Password"
-          />
-          <div class="login-feature-box">
-            <label class="remember-label">
-              <input
-                type="checkbox"
-                name="remember-me"
-                id="remember-me"
-              />Remember
-            </label>
-            <a href="#">Forget password?</a>
-          </div>
-          <input type="submit" value="Login" />
-        </form>
-        <div class="outh2s">
-          <div class="divider">or</div>
-          <div class="social-group">
-            <button class="social-btn" aria-label="google-login">
-              <img src="./google-icon.svg" alt="" class="icon" />
-            </button>
-            <button class="social-btn" aria-label="facebook-login">
-              <img src="./facebook-official.svg" alt="" class="icon" />
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="right-box"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Nuriaki</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f7f7;
+  --bg2:       #ffffff;
+  --bg3:       #ffffff;
+  --red:       #cc1f1f;
+  --text:      #111111;
+  --muted:     #999;
+  --border:    #e5e5e5;
+  --header-h:  62px;
+  --topbar-h:  80px;
+  --foot-h:    48px;
+  --hero-size: 160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
+
+/* ══ SHELL ══ */
+.shell { display: flex; flex-direction: column; height: 100vh; }
+
+/* ══ HEADER ══ */
+.header {
+  height: var(--header-h); min-height: var(--header-h);
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 40px; gap: 32px;
+  flex-shrink: 0;
+}
+.nav-brand   { display: flex; align-items: center; gap: 10px; }
+.brand-pip   { width: 8px; height: 8px; background: var(--red); border-radius: 50%; box-shadow: 0 0 6px rgba(204,31,31,.4); }
+.brand-name  { font-size: 17px; font-weight: 900; letter-spacing: 6px; color: var(--text); font-family: 'Arial Black', 'Impact', sans-serif; text-transform: uppercase; }
+.nav-divider { width: 1px; height: 18px; background: var(--border); }
+.nav-link    { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+.nav-link:hover  { color: #333; }
+.nav-link.active { color: var(--text); border-bottom-color: var(--red); }
+
+/* ══ TOP BAR ══ */
+.top-bar {
+  height: var(--topbar-h); min-height: var(--topbar-h);
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 40px; gap: 48px;
+  flex-shrink: 0;
+}
+.top-title h1  { font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1; color: var(--text); }
+.top-title h1 em { color: var(--red); font-style: normal; }
+.top-title p   { font-size: 11px; color: var(--muted); margin-top: 5px; }
+.disc-grid     { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+
+/* year tab */
+.disc-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  cursor: pointer; padding: 4px 2px;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  letter-spacing: .5px; user-select: none;
+  transition: color .15s;
+}
+.disc-item:hover:not(.disabled):not(.active) {
+  color: #333;
+  animation: tabBounce .6s ease-in-out infinite;
+}
+.disc-item.active  { color: var(--red); font-weight: 700; }
+.disc-item.disabled{ cursor: default; opacity: 0.3; pointer-events: none; }
+
+/* underline dash */
+.yr-line {
+  display: block; height: 2px;
+  background: var(--red); border-radius: 2px;
+  width: 0; opacity: 0;
+  transition: width .4s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+}
+.disc-item:hover:not(.disabled):not(.active) .yr-line {
+  width: 10px; opacity: 0.5;
+}
+.disc-item.active .yr-line {
+  width: 100%; opacity: 1;
+}
+
+@keyframes tabBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ══ HERO SECTION ══ */
+.hero-section {
+  flex: 1; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px 40px 0;
+  gap: 0;
+}
+
+/* empty */
+.hero-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: .35; margin: auto; }
+.hero-empty-ring { width: 56px; height: 56px; border-radius: 50%; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #ccc; }
+.hero-empty p { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+
+/* hero content: fills section, card at top, disc pinned to bottom */
+.hero-content { display: none; flex-direction: column; align-items: center; flex: 1; width: 100%; padding-bottom: 10px; min-height: 0; }
+
+/* ── HERO DISC ── */
+.hero-disc-wrap {
+  position: relative;
+  width: var(--hero-size); height: var(--hero-size);
+  flex-shrink: 0;
+}
+
+.hero-disc-ring {
+  position: absolute; inset: 0;
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+}
+
+.hero-disc-body {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #d93030, #7a0a0a);
+  box-shadow: 0 0 36px rgba(204,31,31,.25), 0 8px 28px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.hero-slot {
+  position: absolute; background: rgba(255,255,255,.8); border-radius: 2px;
+  transition: background .25s, box-shadow .25s;
+}
+.hero-slot.lit {
+  background: #ff2020;
+  box-shadow: 0 0 10px rgba(255,32,32,.9), 0 0 4px rgba(255,32,32,.6);
+}
+
+.hero-disc-hub {
+  position: absolute; inset: 23%; border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.8);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  z-index: 2;
+}
+.hub-year  { font-size: 18px; font-weight: 700; color: var(--red); letter-spacing: -.5px; }
+
+/* disc row: buttons on both sides of disc */
+.disc-row  { display: flex; align-items: center; gap: 12px; }
+
+.side-nav-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #fff; border: 1.5px solid #e5e5e5;
+  font-size: 17px; color: #ccc;
+  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+  transition: all .18s;
+}
+.side-nav-btn:hover {
+  color: var(--red); border-color: rgba(204,31,31,.35);
+  box-shadow: 0 2px 14px rgba(204,31,31,.18);
+  transform: scale(1.07);
+}
+
+/* paging counter */
+.disc-counter {
+  display: flex; align-items: baseline; justify-content: center;
+  gap: 6px; margin-top: 10px;
+}
+.page-current { font-size: 28px; font-weight: 700; color: var(--red); line-height: 1; }
+.page-sep     { font-size: 14px; color: #ddd; }
+.page-total   { font-size: 20px; font-weight: 500; color: #ccc; }
+
+/* ── CONNECTOR ── */
+.conn {
+  width: 2px; height: 32px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, rgba(204,31,31,.2), rgba(204,31,31,.7));
+  border-radius: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.conn.open { opacity: 1; }
+
+/* ── EJECTED CARD ── */
+.card-wrap {
+  flex: 1; min-height: 0;
+  display: flex; align-items: stretch; justify-content: center;
+  width: 100%; overflow: visible;
+}
+
+.project-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex; overflow: hidden;
+  width: min(1100px, 90vw);
+  min-height: min(400px, 50vh);
+  box-shadow: 0 8px 48px rgba(0,0,0,.1);
+  transform-origin: bottom center;
+}
+
+.project-card.ejecting  { animation: ejectUp .45s cubic-bezier(.34,1.56,.64,1) both; }
+.project-card.retracting{ animation: retractDown .28s ease both; }
+
+@keyframes ejectUp {
+  0%   { transform: translateY(60px) scaleY(.2); opacity: 0; }
+  65%  { transform: translateY(-6px) scaleY(1.015); opacity: 1; }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+@keyframes retractDown {
+  from { transform: translateY(0) scaleY(1); opacity: 1; }
+  to   { transform: translateY(60px) scaleY(.2); opacity: 0; }
+}
+
+/* card: left = video, right = info */
+.card-media {
+  width: 50%; flex-shrink: 0;
+  background: #f0f0f0; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+}
+.card-media iframe { width: 100%; height: 100%; border: none; }
+.yt-play  { font-size: 44px; color: #ccc; }
+.yt-label { font-size: 10px; color: #bbb; letter-spacing: 2px; text-transform: uppercase; }
+
+.card-body {
+  flex: 1; padding: 36px 32px;
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+.card-title { font-size: 28px; font-weight: 700; letter-spacing: -.5px; margin-bottom: 14px; color: var(--text); }
+.card-desc  { font-size: 14px; color: #777; line-height: 1.9; flex: 1; margin-bottom: 28px; }
+.card-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 24px; border-radius: 8px; text-decoration: none;
+  background: var(--red); color: #fff; border: none; cursor: pointer;
+  transition: all .15s; align-self: flex-start;
+}
+.card-btn:hover { background: #e02020; box-shadow: 0 0 20px rgba(204,31,31,.3); transform: translateY(-1px); }
+.card-btn .arrow { transition: transform .15s; }
+.card-btn:hover .arrow { transform: translateX(3px); }
+
+/* ══ FOOTER ══ */
+.footer {
+  height: var(--foot-h); min-height: var(--foot-h);
+  background: var(--bg2); border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 40px;
+  flex-shrink: 0;
+}
+.foot-txt { font-size: 13px; color: #bbb; letter-spacing: 1.5px; }
+.foot-txt span { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="nav-brand">
+      <span class="brand-name">NURIAKI</span>
     </div>
-    <script src="./index.js"></script>
-  </body>
+    <div class="nav-divider"></div>
+    <a href="index.html" class="nav-link active">Projects</a>
+    <a href="about.html" class="nav-link">Who am I</a>
+  </header>
+
+  <!-- TOP BAR: title + small discs -->
+  <div class="top-bar">
+    <div class="top-title">
+      <h1>Pro<em>jects</em></h1>
+      <p>연도를 선택하면 프로젝트 카드가 나옵니다</p>
+    </div>
+    <div class="disc-grid" id="disc-grid"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero-section">
+
+    <div class="hero-empty" id="hero-empty">
+      <div class="hero-empty-ring">◎</div>
+      <p>연도 디스크를 클릭하세요</p>
+    </div>
+
+    <div class="hero-content" id="hero-content">
+      <!-- card on top -->
+      <div class="card-wrap">
+        <div id="card-area"></div>
+      </div>
+
+      <!-- connector line -->
+      <div class="conn" id="conn"></div>
+
+      <!-- disc row: [ ◀ ] [ disc ] [ ▶ ] -->
+      <div class="disc-row">
+        <button class="side-nav-btn" onclick="prevCard()">◀</button>
+
+        <div class="hero-disc-wrap" id="hero-disc-wrap">
+          <!-- rotating ring (slots only) -->
+          <div class="hero-disc-ring" id="hero-disc-ring">
+            <div class="hero-disc-body"></div>
+            <!-- slots injected by JS -->
+          </div>
+          <!-- hub: fixed, does NOT rotate -->
+          <div class="hero-disc-hub">
+            <div class="hub-year" id="hub-year">2026</div>
+          </div>
+        </div>
+
+        <button class="side-nav-btn" onclick="nextCard()">▶</button>
+      </div>
+
+      <!-- paging counter below disc -->
+      <div class="disc-counter">
+        <span class="page-current" id="page-current">1</span>
+        <span class="page-sep">/</span>
+        <span class="page-total" id="page-total">1</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="foot-txt" style="margin:0 auto">© 2026 <span>Nuriaki</span>. All rights reserved.</span>
+  </footer>
+
+</div>
+<script>
+const PROJECTS = {
+  2026: [
+    { title: 'Portfolio Site', desc: '이 포트폴리오 사이트. SD카드 홀더 UI 컨셉으로 연도별 프로젝트를 인터랙티브하게 탐색. 순수 HTML/CSS/JS.', youtube: null, href: 'https://nuriarchitecture.github.io/' },
+    { title: 'Test 2026-B',   desc: '2026년 테스트 프로젝트 B. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2026-C',   desc: '2026년 테스트 프로젝트 C. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2026-D',   desc: '2026년 테스트 프로젝트 D. 삭제 예정.', youtube: null, href: '#' },
+  ],
+  2027: [
+    { title: 'Test 2027-A', desc: '2027년 테스트 프로젝트 A. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-B', desc: '2027년 테스트 프로젝트 B. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-C', desc: '2027년 테스트 프로젝트 C. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-D', desc: '2027년 테스트 프로젝트 D. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-E', desc: '2027년 테스트 프로젝트 E. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-F', desc: '2027년 테스트 프로젝트 F. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-G', desc: '2027년 테스트 프로젝트 G. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-H', desc: '2027년 테스트 프로젝트 H. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-I', desc: '2027년 테스트 프로젝트 I. 삭제 예정.', youtube: null, href: '#' },
+    { title: 'Test 2027-J', desc: '2027년 테스트 프로젝트 J. 삭제 예정.', youtube: null, href: '#' },
+  ],
+};
+
+const START_YEAR = 2026, END_YEAR = 2027;
+const EJECT_IDX  = 0;
+
+let selectedYear = null, currentCardIdx = 0, discRotation = 0, busy = false;
+let slotCount = 16, stepDeg = 360 / 16;
+
+/* ── small disc grid ── */
+function buildGrid() {
+  const grid = document.getElementById('disc-grid');
+  for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
+    const disabled = yr < 2026;
+    const item = document.createElement('div');
+    item.className = 'disc-item' + (disabled ? ' disabled' : '');
+    item.dataset.year = yr;
+    item.innerHTML = smallDiscHTML(yr);
+    if (!disabled) item.addEventListener('click', () => selectYear(yr, item));
+    grid.appendChild(item);
+  }
+}
+
+function smallDiscHTML(yr) {
+  return `<span>${yr}</span><span class="yr-line"></span>`;
+}
+
+/* ── hero disc slots ── */
+function buildHeroSlots(count, deg) {
+  const ring = document.getElementById('hero-disc-ring');
+  ring.querySelectorAll('.hero-slot').forEach(s => s.remove());
+  const cx = 80, cy = 80, r = 59;
+  for (let i = 0; i < count; i++) {
+    const a = (i * deg - 90) * Math.PI / 180;
+    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    const s = document.createElement('div');
+    s.className = 'hero-slot';
+    s.dataset.idx = i;
+    s.style.cssText = `width:6px;height:26px;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${i*deg}deg)`;
+    ring.appendChild(s);
+  }
+}
+
+function updateLitSlot() {
+  const normalised = ((-discRotation % 360) + 360) % 360;
+  const litIdx = (EJECT_IDX + Math.round(normalised / stepDeg)) % slotCount;
+  document.getElementById('hero-disc-ring')
+    .querySelectorAll('.hero-slot')
+    .forEach((s, i) => s.classList.toggle('lit', i === litIdx));
+}
+
+/* ── select year ── */
+function selectYear(year, itemEl) {
+  document.querySelectorAll('.disc-item').forEach(d => d.classList.remove('active'));
+  itemEl.classList.add('active');
+  selectedYear = year; currentCardIdx = 0; discRotation = 0;
+  slotCount = (PROJECTS[year] || []).length || 1;
+  stepDeg   = 360 / slotCount;
+
+  document.getElementById('hub-year').textContent = year;
+  document.getElementById('hero-empty').style.display   = 'none';
+  document.getElementById('hero-content').style.display = 'flex';
+
+  buildHeroSlots(slotCount, stepDeg);
+
+  document.getElementById('conn').classList.remove('open');
+  document.getElementById('card-area').innerHTML = '';
+
+  setTimeout(() => { updateDiscVisuals(); ejectCard(); }, 420);
+}
+
+/* ── disc rotation ── */
+function updateDiscVisuals() {
+  document.getElementById('hero-disc-ring').style.transform = `rotate(${discRotation}deg)`;
+  updateLitSlot();
+}
+
+/* ── eject card ── */
+function ejectCard() {
+  const projects = PROJECTS[selectedYear] || [];
+  document.getElementById('page-current').textContent = projects.length ? currentCardIdx + 1 : 0;
+  document.getElementById('page-total').textContent   = projects.length;
+
+  const area = document.getElementById('card-area');
+  const conn = document.getElementById('conn');
+
+  if (!projects.length) {
+    area.innerHTML = `<div class="project-card ejecting" style="justify-content:center;align-items:center;padding:36px;min-width:320px">
+      <span style="color:#bbb;font-size:12px;letter-spacing:1px">이 연도의 프로젝트가 아직 없어요</span></div>`;
+    conn.classList.add('open');
+    return;
+  }
+
+  const p = projects[currentCardIdx];
+  const media = p.youtube
+    ? `<iframe src="https://www.youtube.com/embed/${p.youtube}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+    : `<div class="yt-play">▶</div><div class="yt-label">YouTube · 준비중</div>`;
+
+  area.innerHTML = `
+    <div class="project-card ejecting">
+      <div class="card-media">${media}</div>
+      <div class="card-body">
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.desc}</div>
+        <a href="${p.href}" class="card-btn" target="_blank" rel="noopener">데모로 이동 <span class="arrow">→</span></a>
+      </div>
+    </div>`;
+
+  conn.classList.add('open');
+}
+
+/* ── swap card ── */
+function nextCard() { if (!busy && selectedYear) swapCard(+1); }
+function prevCard() { if (!busy && selectedYear) swapCard(-1); }
+
+function swapCard(dir) {
+  const projects = PROJECTS[selectedYear] || [];
+  if (!projects.length) return;
+  busy = true;
+
+  const existing = document.querySelector('#card-area .project-card');
+  const conn = document.getElementById('conn');
+  if (existing) { existing.classList.remove('ejecting'); existing.classList.add('retracting'); }
+  conn.classList.remove('open');
+
+  setTimeout(() => {
+    currentCardIdx = (currentCardIdx + dir + projects.length) % projects.length;
+    discRotation  -= dir * stepDeg;
+    updateDiscVisuals();
+    document.getElementById('card-area').innerHTML = '';
+    ejectCard();
+    busy = false;
+  }, 300);
+}
+
+/* ── wheel on hero disc: sensitivity-based ── */
+let wheelAccum  = 0;
+let wheelTimer  = null;
+const WHEEL_PER_CARD = 110; // delta units per 1 card
+
+document.getElementById('hero-disc-ring').addEventListener('wheel', e => {
+  e.preventDefault();
+  if (!selectedYear) return;
+
+  wheelAccum += e.deltaY;
+
+  // reset accumulator if wheel stops
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelAccum = 0; }, 350);
+
+  const steps = Math.trunc(wheelAccum / WHEEL_PER_CARD);
+  if (steps !== 0) {
+    wheelAccum -= steps * WHEEL_PER_CARD;
+    jumpCards(steps);
+  }
+}, { passive: false });
+
+function jumpCards(steps) {
+  const projects = PROJECTS[selectedYear] || [];
+  if (!projects.length || busy) return;
+  busy = true;
+
+  const existing = document.querySelector('#card-area .project-card');
+  const conn = document.getElementById('conn');
+  if (existing) { existing.classList.remove('ejecting'); existing.classList.add('retracting'); }
+  conn.classList.remove('open');
+
+  setTimeout(() => {
+    const len = projects.length;
+    currentCardIdx = ((currentCardIdx + steps) % len + len) % len;
+    discRotation  -= steps * stepDeg;
+    updateDiscVisuals();
+    document.getElementById('card-area').innerHTML = '';
+    ejectCard();
+    busy = false;
+  }, 280);
+}
+
+/* ── keyboard ── */
+document.addEventListener('keydown', e => {
+  if (!selectedYear) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextCard();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevCard();
+});
+
+/* ── init ── */
+buildGrid();
+const el = document.querySelector('.disc-item[data-year="2026"]');
+if (el) selectYear(2026, el);
+</script>
+</body>
 </html>
